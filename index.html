@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>part time</title>
+  <style>
+    :root {
+      --bg-outer: #eef6f0;
+      --bg-app: #f7f8fa;
+      --bg-top-blue: #d8f5e0;
+      --surface: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #595959;
+      --text-muted: #6f6f6f;
+      --indeed-dark: #15803d;
+      --indeed-blue: #16a34a;
+      --pill-grey-bg: #f0f1f3;
+      --pill-grey-text: #3d3d3d;
+      --pill-blue-bg: #dcfce7;
+      --pill-blue-text: #15803d;
+      --pill-green-bg: #e6f4ea;
+      --pill-green-text: #137333;
+      --border-light: #e6e8ec;
+      --shadow-soft: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --shadow-search: 0 4px 14px rgba(20, 83, 45, 0.08);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      position: relative;
+      padding-bottom: calc(var(--nav-height) + 20px);
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.08);
+      overflow-x: hidden;
+    }
+
+    .app-shell.is-logged-out {
+      padding-bottom: 0;
+    }
+
+    .app-shell.is-logged-out .top-header,
+    .app-shell.is-logged-out .tab-panel,
+    .app-shell.is-logged-out .bottom-nav {
+      display: none !important;
+    }
+
+    /* Gmail Login Screen */
+    .login-screen {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 18px 24px;
+      background: linear-gradient(180deg, var(--bg-top-blue) 0%, #e8faee 46%, var(--bg-app) 100%);
+    }
+
+    .app-shell.is-logged-out .login-screen {
+      display: flex;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-logo {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--indeed-dark);
+      line-height: 1.1;
+    }
+
+    .login-tagline {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .login-card {
+      background-color: var(--surface);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(22, 163, 74, 0.12);
+    }
+
+    .gmail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--pill-blue-bg);
+      color: var(--indeed-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .login-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .google-quick-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .google-quick-btn:hover {
+      background-color: #f4fbf6;
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
+    .google-quick-btn:active {
+      transform: scale(0.99);
+    }
+
+    .google-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .google-quick-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .google-quick-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .google-quick-email {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-light);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px 12px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-wrap:focus-within {
+      background-color: var(--surface);
+      border-color: var(--indeed-blue);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+
+    .form-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    .toggle-pw-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    .login-error {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dc2626;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .login-error.visible {
+      display: block;
+    }
+
+    .login-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--indeed-blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 13px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .login-submit-btn:hover {
+      background-color: var(--indeed-dark);
+    }
+
+    .login-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .login-footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 18px;
+    }
+
+    .profile-email {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--indeed-dark);
+      font-weight: 600;
+    }
+
+    .signout-btn {
+      margin-top: 16px;
+      border: 1px solid #fecaca;
+      background-color: #fef2f2;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .signout-btn:hover {
+      background-color: #fee2e2;
+    }
+
+    /* Top White Header */
+    .top-header {
+      background-color: var(--surface);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--indeed-dark);
+      text-decoration: none;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #d93025;
+      border: 1.5px solid var(--surface);
+    }
+
+    /* Light Green Top Section */
+    .hero-top {
+      background: linear-gradient(180deg, var(--bg-top-blue) 0%, #e8faee 78%, var(--bg-app) 100%);
+      padding: 16px 16px 22px;
+    }
+
+    .search-box {
+      background-color: var(--surface);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-search);
+      border: 1px solid rgba(22, 163, 74, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--indeed-blue);
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.18);
+    }
+
+    .search-icon {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .clear-search-btn {
+      display: none;
+      border: none;
+      background: #eceff4;
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .welcome-heading {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #000000;
+      letter-spacing: -0.4px;
+    }
+
+    .add-pay-btn {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface);
+      color: var(--indeed-blue);
+      border: 1px solid rgba(22, 163, 74, 0.2);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .add-pay-btn:hover {
+      background-color: #f2fbf5;
+      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.14);
+    }
+
+    .add-pay-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Content & Job Feed */
+    .main-content {
+      padding: 4px 16px 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Job Card */
+    .job-card {
+      background-color: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.22s ease;
+    }
+
+    .job-card:hover {
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .job-card.hiding {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+
+    .job-card.is-hidden {
+      display: none;
+    }
+
+    .job-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .job-badge-row {
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      max-width: 100%;
+    }
+
+    .pill-blue {
+      background-color: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+    }
+
+    .pill-grey {
+      background-color: var(--pill-grey-bg);
+      color: var(--pill-grey-text);
+    }
+
+    .pill-green {
+      background-color: var(--pill-green-bg);
+      color: var(--pill-green-text);
+    }
+
+    .job-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      text-transform: lowercase;
+    }
+
+    .company-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+
+    .company-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: lowercase;
+    }
+
+    .company-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .job-location {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tags-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Right-side Action Icons */
+    .job-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .action-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .action-icon-btn:hover {
+      background-color: #f3f5f8;
+      color: var(--text-primary);
+    }
+
+    .action-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .action-icon-btn.saved {
+      color: var(--indeed-blue);
+      background-color: var(--pill-blue-bg);
+      border-color: rgba(22, 163, 74, 0.28);
+    }
+
+    .action-icon-btn.saved svg {
+      fill: var(--indeed-blue);
+    }
+
+    /* Empty / Tab Views */
+    .empty-state {
+      display: none;
+      background-color: var(--surface);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      color: var(--text-secondary);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .reset-btn {
+      border: none;
+      background-color: var(--pill-blue-bg);
+      color: var(--indeed-blue);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .subtab-wrapper {
+      padding: 18px 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .info-card h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: var(--nav-height);
+      background-color: var(--surface);
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--indeed-blue);
+    }
+
+    .nav-item.active svg {
+      transform: translateY(-1px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #1f2937;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell is-logged-out" id="appShell">
+    <!-- Gmail Login Interface -->
+    <section class="login-screen" id="loginScreen" aria-label="Gmail Login">
+      <div>
+        <div class="login-brand">
+          <div class="login-logo">part time</div>
+          <p class="login-tagline">Find flexible part-time jobs near you</p>
+        </div>
+
+        <div class="login-card">
+          <div class="gmail-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <span>Gmail Sign In</span>
+          </div>
+
+          <h1 class="login-title">Welcome back</h1>
+          <p class="login-subtitle">Sign in with your Gmail account to view part-time jobs.</p>
+
+          <button type="button" class="google-quick-btn" id="quickGmailBtn">
+            <span class="google-avatar" aria-hidden="true">A</span>
+            <span class="google-quick-info">
+              <span class="google-quick-name">Continue as Abhishek</span>
+              <span class="google-quick-email">abhishek@gmail.com</span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+          </button>
+
+          <div class="login-divider">or sign in with another Gmail</div>
+
+          <form id="gmailLoginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="gmailInput">Gmail address</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#595959" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <input
+                  type="email"
+                  id="gmailInput"
+                  class="form-input"
+                  placeholder="yourname@gmail.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="gmailPassword">Password</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#595959" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input
+                  type="password"
+                  id="gmailPassword"
+                  class="form-input"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="toggle-pw-btn" id="togglePwBtn">Show</button>
+              </div>
+            </div>
+
+            <div class="login-error" id="loginError" role="alert"></div>
+
+            <button type="submit" class="login-submit-btn">
+              <span>Sign in with Gmail</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <p class="login-footer-note">Secure Gmail login &bull; part time jobs</p>
+    </section>
+
+    <!-- Top White Header -->
+    <header class="top-header">
+      <a href="#home" class="brand-logo" aria-label="part time Home">part time</a>
+      <button type="button" class="icon-btn" id="bellBtn" aria-label="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="bell-dot" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- HOME TAB VIEW -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero-top">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Find jobs"
+            aria-label="Find jobs by title"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">&times;</button>
+        </div>
+
+        <h1 class="welcome-heading" id="welcomeHeading">Welcome, Abhishek</h1>
+
+        <button type="button" class="add-pay-btn" id="addPayBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+          </svg>
+          <span>Add pay</span>
+        </button>
+      </div>
+
+      <main class="main-content">
+        <div class="section-header">
+          <h2 class="section-title">part time Jobs for you</h2>
+        </div>
+
+        <div class="jobs-list" id="jobsList">
+          <!-- Card 1 -->
+          <article class="job-card" data-title="packer" data-id="job-1">
+            <div class="job-card-body">
+              <h3 class="job-title">packer</h3>
+
+              <div class="company-row">
+                <div class="company-logo" aria-hidden="true">vkc</div>
+                <span class="company-name">vkc footware</span>
+              </div>
+
+              <p class="job-location">calicut, kerala</p>
+
+              <div class="tags-stack">
+                <span class="pill pill-grey">Pay information not provided</span>
+              </div>
+            </div>
+
+            <div class="job-actions">
+              <button
+                type="button"
+                class="action-icon-btn bookmark-btn"
+                aria-label="Save packer job"
+                aria-pressed="false"
+                title="Save job"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="action-icon-btn dislike-btn"
+                aria-label="Dislike packer job"
+                title="Not interested"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="job-card" data-title="car driver" data-id="job-2">
+            <div class="job-card-body">
+              <div class="job-badge-row">
+                <span class="pill pill-blue">Easily apply</span>
+              </div>
+
+              <h3 class="job-title">car driver</h3>
+
+              <div class="company-row">
+                <span class="company-name">Optimspace</span>
+              </div>
+
+              <p class="job-location">Remote in Remote</p>
+
+              <div class="tags-stack">
+                <span class="pill pill-grey">&#8377; &#8377;15,00 a day</span>
+                <span class="pill pill-green">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>part time</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="job-actions">
+              <button
+                type="button"
+                class="action-icon-btn bookmark-btn"
+                aria-label="Save car driver job"
+                aria-pressed="false"
+                title="Save job"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="action-icon-btn dislike-btn"
+                aria-label="Dislike car driver job"
+                title="Not interested"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <h3 id="emptyTitle">No matching jobs</h3>
+          <p id="emptyMessage">Try a different job title or clear your search.</p>
+          <button type="button" class="reset-btn" id="resetJobsBtn">Show all jobs</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- MY JOBS TAB VIEW -->
+    <section id="tab-myjobs" class="tab-panel subtab-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">My jobs</h2>
+      </div>
+      <div id="savedJobsContainer" class="jobs-list"></div>
+      <div id="noSavedState" class="info-card">
+        <h2>No saved jobs yet</h2>
+        <p>Tap the bookmark icon on any job card on Home to save it here.</p>
+      </div>
+    </section>
+
+    <!-- MESSAGES TAB VIEW -->
+    <section id="tab-messages" class="tab-panel subtab-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">Messages</h2>
+      </div>
+      <div class="info-card">
+        <h2>No new messages</h2>
+        <p>Messages from employers will appear here once you apply.</p>
+      </div>
+    </section>
+
+    <!-- PROFILE TAB VIEW -->
+    <section id="tab-profile" class="tab-panel subtab-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">Profile</h2>
+      </div>
+      <div class="info-card">
+        <h2 id="profileName">Abhishek</h2>
+        <p class="profile-email" id="profileEmail">abhishek@gmail.com</p>
+        <p>Looking for part time jobs &bull; Saved jobs: <strong id="profileSavedCount">0</strong></p>
+        <button type="button" class="signout-btn" id="signOutBtn">Sign out</button>
+      </div>
+    </section>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3.172 3 10.672V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.328l-9-7.5z" />
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="myjobs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>My jobs</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Messages</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const appShell = document.getElementById("appShell");
+      const quickGmailBtn = document.getElementById("quickGmailBtn");
+      const gmailLoginForm = document.getElementById("gmailLoginForm");
+      const gmailInput = document.getElementById("gmailInput");
+      const gmailPassword = document.getElementById("gmailPassword");
+      const togglePwBtn = document.getElementById("togglePwBtn");
+      const loginError = document.getElementById("loginError");
+      const welcomeHeading = document.getElementById("welcomeHeading");
+      const profileName = document.getElementById("profileName");
+      const profileEmail = document.getElementById("profileEmail");
+      const signOutBtn = document.getElementById("signOutBtn");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const jobCards = Array.from(document.querySelectorAll(".job-card"));
+      const emptyState = document.getElementById("emptyState");
+      const emptyTitle = document.getElementById("emptyTitle");
+      const emptyMessage = document.getElementById("emptyMessage");
+      const resetJobsBtn = document.getElementById("resetJobsBtn");
+      const navItems = Array.from(document.querySelectorAll(".nav-item"));
+      const tabPanels = {
+        home: document.getElementById("tab-home"),
+        myjobs: document.getElementById("tab-myjobs"),
+        messages: document.getElementById("tab-messages"),
+        profile: document.getElementById("tab-profile")
+      };
+      const savedJobsContainer = document.getElementById("savedJobsContainer");
+      const noSavedState = document.getElementById("noSavedState");
+      const profileSavedCount = document.getElementById("profileSavedCount");
+      const addPayBtn = document.getElementById("addPayBtn");
+      const bellBtn = document.getElementById("bellBtn");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+
+      function formatDisplayName(email) {
+        const localPart = email.split("@")[0] || "Abhishek";
+        const firstWord = localPart.split(/[._-]+/)[0] || "Abhishek";
+        return firstWord.charAt(0).toUpperCase() + firstWord.slice(1);
+      }
+
+      function loginWithGmail(email, explicitName) {
+        const displayName = explicitName || formatDisplayName(email);
+        welcomeHeading.textContent = `Welcome, ${displayName}`;
+        profileName.textContent = displayName;
+        profileEmail.textContent = email;
+        loginError.textContent = "";
+        loginError.classList.remove("visible");
+        appShell.classList.remove("is-logged-out");
+        showToast(`Signed in as ${email}`);
+      }
+
+      function showLoginError(message) {
+        loginError.textContent = message;
+        loginError.classList.add("visible");
+      }
+
+      quickGmailBtn.addEventListener("click", () => {
+        loginWithGmail("abhishek@gmail.com", "Abhishek");
+      });
+
+      togglePwBtn.addEventListener("click", () => {
+        const isHidden = gmailPassword.type === "password";
+        gmailPassword.type = isHidden ? "text" : "password";
+        togglePwBtn.textContent = isHidden ? "Hide" : "Show";
+      });
+
+      gmailLoginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = gmailInput.value.trim().toLowerCase();
+        const password = gmailPassword.value.trim();
+
+        if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(email)) {
+          showLoginError("Please enter a valid @gmail.com address.");
+          gmailInput.focus();
+          return;
+        }
+
+        if (password.length < 4) {
+          showLoginError("Please enter your password (at least 4 characters).");
+          gmailPassword.focus();
+          return;
+        }
+
+        loginWithGmail(email);
+      });
+
+      signOutBtn.addEventListener("click", () => {
+        gmailPassword.value = "";
+        gmailPassword.type = "password";
+        togglePwBtn.textContent = "Show";
+        appShell.classList.add("is-logged-out");
+        // Reset active tab back to Home for next sign-in
+        navItems.forEach((btn) => {
+          const isHome = btn.dataset.tab === "home";
+          btn.classList.toggle("active", isHome);
+          if (isHome) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+        Object.keys(tabPanels).forEach((key) => {
+          tabPanels[key].classList.toggle("active", key === "home");
+        });
+        showToast("Signed out");
+      });
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2000);
+      }
+
+      function filterJobs() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle("visible", query.length > 0);
+
+        let visibleCount = 0;
+        let dislikedCount = 0;
+
+        jobCards.forEach((card) => {
+          const isDisliked = card.dataset.disliked === "true";
+          if (isDisliked) {
+            dislikedCount += 1;
+            card.classList.add("is-hidden");
+            return;
+          }
+
+          const title = (card.dataset.title || "").toLowerCase();
+          const matches = title.includes(query);
+          card.classList.toggle("is-hidden", !matches);
+          if (matches) {
+            visibleCount += 1;
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.add("visible");
+          if (dislikedCount === jobCards.length && query.length === 0) {
+            emptyTitle.textContent = "All jobs hidden";
+            emptyMessage.textContent = "You hid all suggested part time jobs.";
+          } else {
+            emptyTitle.textContent = "No matching jobs";
+            emptyMessage.textContent = "Try a different job title or clear your search.";
+          }
+        } else {
+          emptyState.classList.remove("visible");
+        }
+      }
+
+      function updateSavedViews() {
+        const savedCards = jobCards.filter(
+          (card) => card.dataset.saved === "true" && card.dataset.disliked !== "true"
+        );
+        profileSavedCount.textContent = String(savedCards.length);
+        savedJobsContainer.innerHTML = "";
+
+        if (savedCards.length === 0) {
+          noSavedState.style.display = "block";
+          return;
+        }
+
+        noSavedState.style.display = "none";
+        savedCards.forEach((card) => {
+          const clone = card.cloneNode(true);
+          clone.classList.remove("is-hidden", "hiding");
+          const dislikeBtn = clone.querySelector(".dislike-btn");
+          if (dislikeBtn) {
+            dislikeBtn.remove();
+          }
+          const bookmarkBtn = clone.querySelector(".bookmark-btn");
+          if (bookmarkBtn) {
+            bookmarkBtn.addEventListener("click", () => {
+              const originalBookmark = card.querySelector(".bookmark-btn");
+              if (originalBookmark) {
+                originalBookmark.click();
+              }
+            });
+          }
+          savedJobsContainer.appendChild(clone);
+        });
+      }
+
+      // Search filtering by job title
+      searchInput.addEventListener("input", filterJobs);
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        filterJobs();
+        searchInput.focus();
+      });
+
+      resetJobsBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        jobCards.forEach((card) => {
+          card.dataset.disliked = "false";
+          card.classList.remove("hiding", "is-hidden");
+        });
+        filterJobs();
+        updateSavedViews();
+      });
+
+      // Bookmark toggle & Dislike hide per card
+      jobCards.forEach((card) => {
+        const bookmarkBtn = card.querySelector(".bookmark-btn");
+        const dislikeBtn = card.querySelector(".dislike-btn");
+        const title = card.dataset.title || "job";
+
+        bookmarkBtn.addEventListener("click", () => {
+          const isSaved = bookmarkBtn.classList.toggle("saved");
+          bookmarkBtn.setAttribute("aria-pressed", String(isSaved));
+          card.dataset.saved = String(isSaved);
+          updateSavedViews();
+          showToast(isSaved ? `Saved "${title}"` : `Removed "${title}" from saved`);
+        });
+
+        dislikeBtn.addEventListener("click", () => {
+          card.dataset.disliked = "true";
+          card.classList.add("hiding");
+          setTimeout(() => {
+            card.classList.remove("hiding");
+            filterJobs();
+            updateSavedViews();
+          }, 180);
+          showToast(`Hidden "${title}"`);
+        });
+      });
+
+      // Bottom navigation switching
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const target = item.dataset.tab;
+
+          navItems.forEach((btn) => {
+            const isActive = btn === item;
+            btn.classList.toggle("active", isActive);
+            if (isActive) {
+              btn.setAttribute("aria-current", "page");
+            } else {
+              btn.removeAttribute("aria-current");
+            }
+          });
+
+          Object.keys(tabPanels).forEach((key) => {
+            tabPanels[key].classList.toggle("active", key === target);
+          });
+
+          if (target === "myjobs") {
+            updateSavedViews();
+          }
+        });
+      });
+
+      addPayBtn.addEventListener("click", () => {
+        showToast("Set your desired pay filter");
+      });
+
+      bellBtn.addEventListener("click", () => {
+        showToast("No new alerts right now");
+      });
+    })();
+  </script>
+</body>
+</html>
